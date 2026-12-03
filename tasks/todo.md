@@ -7,14 +7,14 @@
 ---
 
 ## Phase 1: Foundation & Core Typst Engine
-- [ ] **Task 1**: Configure IronReport settings (`src/config/iron_report.rs`), Cargo dependencies, `.env.example`, & base asset directories *(Skills: `writing-laravel-rust-apps`)*
-- [ ] **Task 2**: Implement in-memory `FontCache` (`OnceLock`/`Arc`) & hermetic `TemplateStore` with regex `^[a-z0-9_-]+$` validation *(Skills: `writing-laravel-rust-apps`, `security-and-hardening`, `testing-laravel-rust-apps`)*
-- [ ] **Task 3**: Implement `IronReportWorld` (`typst::World`) & Rayon-isolated `PdfRenderer` *(Skills: `writing-laravel-rust-apps`, `performance-optimization`, `testing-laravel-rust-apps`)*
+- [x] **Task 1**: Configure IronReport settings (`src/config/iron_report.rs`), Cargo dependencies, `.env.example`, & base asset directories *(Skills: `writing-laravel-rust-apps`)*
+- [x] **Task 2**: Implement in-memory `FontCache` (`OnceLock`/`Arc`) & hermetic `TemplateStore` with regex `^[a-z0-9_-]+$` validation *(Skills: `writing-laravel-rust-apps`, `security-and-hardening`, `testing-laravel-rust-apps`)*
+- [x] **Task 3**: Implement `IronReportWorld` (`typst::World`) & Rayon-isolated `PdfRenderer` *(Skills: `writing-laravel-rust-apps`, `performance-optimization`, `testing-laravel-rust-apps`)*
 
 ### Checkpoint 1: Foundation & Core Engine
-- [ ] `cargo test` & `cargo clippy --all-targets` lulus
-- [ ] Engine dapat merender `.typ` sederhana ke PDF valid via Rayon
-- [ ] `tasks/changelog.md` diperbarui & direview bersama user
+- [x] `cargo test` & `cargo clippy --all-targets` lulus
+- [x] Engine dapat merender `.typ` sederhana ke PDF valid via Rayon
+- [x] `tasks/changelog.md` diperbarui & direview bersama user
 
 ---
 
