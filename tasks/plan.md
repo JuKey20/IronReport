@@ -437,9 +437,16 @@ Setiap task **WAJIB** mengikuti aturan berikut sebelum, selama, dan sesudah impl
 
 ---
 
-## Open Questions (Perlu Konfirmasi Sebelum Implementasi)
+## Open Questions (Confirmed)
 
-1. **Prefix Route API**: Di Laravel for Rust, route di `src/routes/api.rs` secara default ber-prefix `/api` (sehingga menjadi `POST /api/v1/render/pdf`). Apakah Anda ingin tetap menggunakan `/api/v1/render/pdf` (standar Laravel), atau persis `POST /v1/render/pdf` tanpa `/api` (sesuai PRD §5.1)?
-2. **Autentikasi Endpoint API**: Apakah endpoint `POST /v1/render/pdf` dan batch API akan dilindungi **API Key / Bearer Token** (misal `X-API-Key` atau Laravel token auth), atau bersifat internal trust (di belakang private network/VPC)?
-3. **Frontend Dashboard (Inertia + React)**: Karena project ini sudah memiliki setup Inertia + React + Tailwind, apakah kita fokus 100% ke **Headless Engine + API + Worker** dulu (Phase 1–5), atau Anda juga ingin menambahkan Phase 6 berupa **Web Dashboard / Template Playground** untuk preview PDF & monitor batch job?
-4. **Database & Redis Lokal**: Apakah PostgreSQL dan Redis sudah berjalan di mesin lokal Anda untuk menjalankan `cargo test`?
+1. **Prefix Route API**: Menggunakan `/api/v1/render/pdf` dan `/api/v1/render/batches` (standar `src/routes/api.rs` Laravel for Rust).
+2. **Autentikasi Endpoint API**: Endpoint render & batch dilindungi **API Key / Bearer Token** (`Authorization: Bearer <token>` dengan constant-time comparison terhadap `IRONREPORT_API_TOKEN` atau token guard).
+3. **Frontend Dashboard (Inertia + React)**: Fokus menyelesaikan Phase 1–5 (Headless Engine + API + Worker) terlebih dahulu, lalu dilanjutkan **Phase 6: Web Dashboard & Template Playground (Inertia + React + Tailwind)**.
+4. **Database & Redis Lokal**: PostgreSQL & Redis sudah aktif di mesin lokal.
+
+---
+
+## Phase 6 (Planned Roadmap): Inertia + React Dashboard & Template Playground
+- **Task 15**: Authenticated Dashboard Overview (ringkasan batch terbaru, metrik render, daftar template tersedia) *(Skills: `writing-laravel-rust-apps`, `auth-and-authorization`, `inertia-frontend`)*
+- **Task 16**: Interactive Template Playground (pilih template, edit JSON payload, live preview/download PDF) *(Skills: `inertia-frontend`, `frontend-ui-engineering`)*
+- **Task 17**: Batch Job Monitor UI (tabel status `ReportBatch`, progres realtime, unduh hasil / retry) *(Skills: `inertia-frontend`, `database-and-models`, `testing-laravel-rust-apps`)*

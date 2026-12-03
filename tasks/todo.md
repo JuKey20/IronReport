@@ -19,13 +19,13 @@
 ---
 
 ## Phase 2: Modular Templates & Synchronous HTTP API
-- [ ] **Task 4**: Create modular Typst templates (`components/{header,footer,tables}.typ`, `audit_lha_summary.typ`, `invoice_standard.typ`) *(Skills: `testing-laravel-rust-apps`)*
-- [ ] **Task 5**: Build synchronous rendering endpoint (`POST /v1/render/pdf` atau `/api/v1/render/pdf`), `Valid<RenderPdfInput>`, 10 MB limit, & feature tests *(Skills: `writing-laravel-rust-apps`, `validation-and-input`, `testing-laravel-rust-apps`)*
+- [x] **Task 4**: Create modular Typst templates (`components/{header,footer,tables}.typ`, `audit_lha_summary.typ`, `invoice_standard.typ`) *(Skills: `testing-laravel-rust-apps`)*
+- [x] **Task 5**: Build synchronous rendering endpoint (`POST /v1/render/pdf` atau `/api/v1/render/pdf`), `Valid<RenderPdfInput>`, 10 MB limit, & feature tests *(Skills: `writing-laravel-rust-apps`, `validation-and-input`, `testing-laravel-rust-apps`)*
 
 ### Checkpoint 2: Synchronous API End-to-End
-- [ ] Render payload PRD §5.1 berjalan end-to-end dan mengembalikan `application/pdf`
-- [ ] Seluruh boundary tests (valid, 422, 404, 413) lulus
-- [ ] `tasks/changelog.md` diperbarui
+- [x] Render payload PRD §5.1 berjalan end-to-end dan mengembalikan `application/pdf`
+- [x] Seluruh boundary tests (valid, 422, 404, 413) lulus
+- [x] `tasks/changelog.md` diperbarui
 
 ---
 
@@ -59,3 +59,10 @@
 ### Checkpoint 5: Production Readiness
 - [ ] Full test suite, clippy, fmt, dan release build lulus
 - [ ] `tasks/changelog.md` lengkap & siap review akhir
+
+---
+
+## Phase 6 (Roadmap): Inertia + React Dashboard & Template Playground
+- [ ] **Task 15**: Authenticated Dashboard Overview (ringkasan batch, metrik render, daftar template) *(Skills: `writing-laravel-rust-apps`, `auth-and-authorization`, `inertia-frontend`)*
+- [ ] **Task 16**: Interactive Template Playground (JSON editor + live PDF preview/download) *(Skills: `inertia-frontend`, `frontend-ui-engineering`)*
+- [ ] **Task 17**: Batch Job Monitor UI (tabel status `ReportBatch`, progres realtime, download/retry) *(Skills: `inertia-frontend`, `database-and-models`, `testing-laravel-rust-apps`)*

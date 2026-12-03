@@ -23,6 +23,55 @@ File ini mencatat **setiap perubahan, fitur baru, perbaikan, dan pembaruan** sec
 
 ## Log Perubahan
 
+### [2026-12-03] — Task 5 & Checkpoint 2: Synchronous Endpoint `POST /api/v1/render/pdf`, API Auth & Payload Limit
+- **Status:** Done
+- **Skills Used:** `writing-laravel-rust-apps`, `validation-and-input`, `auth-and-authorization`, `security-and-hardening`, `testing-laravel-rust-apps`
+- **Ringkasan Perubahan:**
+  - Menambahkan `IRONREPORT_API_TOKEN` pada `src/config/iron_report.rs` dan `.env.example`.
+  - Membuat reusable validation rule `TemplateId` di `src/rules.rs` untuk memvalidasi `template_id` (`^[a-z0-9_-]+$`).
+  - Membuat middleware `authenticate_api_token` (mendukung `Authorization: Bearer` & `X-API-Key` dengan constant-time comparison, fail-closed `401`) dan `enforce_payload_limit` (`413 Payload Too Large`, default 10 MB) di `src/http/middleware/api.rs`.
+  - Membuat domain action `actions::reports::render_pdf` (`src/actions/reports/render_pdf.rs`) dengan structured `tracing::info!` (`template_id`, `pages`, `duration_ms`, `bytes_out`).
+  - Membuat lean resource-oriented handler `src/http/handlers/pdf_renders.rs` (`store`) dengan `Valid<StorePdfRender>` (`#[laravel::input]`) dan mendaftarkan route `POST /api/v1/render/pdf` di `src/routes/api.rs`.
+  - Menambahkan 7 HTTP feature tests di `tests/pdf_renders.rs` (401 unauthenticated, 401 invalid token, 422 invalid `template_id`, 404 missing template, 413 oversized payload, 200 Bearer token LHA PDF, 200 `X-API-Key` Invoice PDF).
+- **Files Touched:**
+  - `src/config/iron_report.rs`
+  - `.env.example`
+  - `src/rules.rs`
+  - `src/http/middleware/api.rs`
+  - `src/http/middleware/mod.rs`
+  - `src/actions/mod.rs`
+  - `src/actions/reports/mod.rs`
+  - `src/actions/reports/render_pdf.rs`
+  - `src/http/handlers/pdf_renders.rs`
+  - `src/http/handlers/mod.rs`
+  - `src/routes/api.rs`
+  - `src/lib.rs`
+  - `tests/pdf_renders.rs`
+- **Verification:**
+  - `cargo fmt` (PASS)
+  - `cargo test` (PASS — 18/18 tests: `api`, `welcome`, `engine_sandbox`, `pdf_renderer`, `template_compile`, `pdf_renders`)
+  - `cargo clippy --all-targets` (PASS — 0 warnings)
+
+### [2026-12-03] — Task 4: Modular Typst Templates (`components`, `audit_lha_summary`, `invoice_standard`)
+- **Status:** Done
+- **Skills Used:** `testing-laravel-rust-apps`
+- **Ringkasan Perubahan:**
+  - Mencatat keputusan arsitektur user pada `tasks/plan.md` & `tasks/todo.md` (prefix `/api/v1/...`, autentikasi API Key/Bearer Token, dan roadmap Phase 6 Inertia Dashboard).
+  - Membuat komponen Typst modular di `templates/components/`: `header.typ` (SVG branding + badge), `footer.typ` (dynamic page counter "Halaman X dari Y"), dan `tables.typ` (format Rupiah IDR, severity badge, confidential watermark, repeating multi-page table header).
+  - Membuat template produksi `templates/audit_lha_summary.typ` (sesuai PRD §5.1) dan `templates/invoice_standard.typ` (sesuai PRD §5.2).
+  - Menambahkan test suite `tests/template_compile.rs` untuk verifikasi kompilasi kedua template termasuk multi-page table flow (45 temuan).
+- **Files Touched:**
+  - `tasks/plan.md`
+  - `tasks/todo.md`
+  - `templates/components/header.typ`
+  - `templates/components/footer.typ`
+  - `templates/components/tables.typ`
+  - `templates/audit_lha_summary.typ`
+  - `templates/invoice_standard.typ`
+  - `tests/template_compile.rs`
+- **Verification:**
+  - `cargo test --test template_compile` (PASS — 3/3 tests, 0.65s)
+
 ### [2026-12-03] — Task 3 & Checkpoint 1: Typst World Trait & Rayon-Isolated PdfRenderer
 - **Status:** Done
 - **Skills Used:** `writing-laravel-rust-apps`, `performance-optimization`, `testing-laravel-rust-apps`

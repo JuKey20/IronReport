@@ -27,6 +27,9 @@ pub struct IronReport {
 
     #[env("IRONREPORT_STORAGE_DISK", default = "s3")]
     pub storage_disk: String,
+
+    #[env("IRONREPORT_API_TOKEN")]
+    pub api_token: Option<String>,
 }
 
 impl IronReport {

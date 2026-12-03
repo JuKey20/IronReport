@@ -1,8 +1,10 @@
+mod api;
 mod handle_inertia_requests;
 
 use laravel::http::{Next, middleware};
 use laravel::prelude::*;
 
+pub use api::{authenticate_api_token, enforce_payload_limit};
 pub use handle_inertia_requests::HandleInertiaRequests;
 
 #[middleware]
