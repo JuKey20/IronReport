@@ -63,6 +63,6 @@
 ---
 
 ## Phase 6 (Roadmap): Inertia + React Dashboard & Template Playground
-- [ ] **Task 15**: Authenticated Dashboard Overview (ringkasan batch, metrik render, daftar template) *(Skills: `writing-laravel-rust-apps`, `auth-and-authorization`, `inertia-frontend`)*
-- [ ] **Task 16**: Interactive Template Playground (JSON editor + live PDF preview/download) *(Skills: `inertia-frontend`, `frontend-ui-engineering`)*
-- [ ] **Task 17**: Batch Job Monitor UI (tabel status `ReportBatch`, progres realtime, download/retry) *(Skills: `inertia-frontend`, `database-and-models`, `testing-laravel-rust-apps`)*
+- [x] **Task 15**: Authenticated Dashboard Overview (ringkasan batch, metrik render, daftar template) *(Skills: `writing-laravel-rust-apps`, `auth-and-authorization`, `inertia-frontend`)*
+- [x] **Task 16**: Interactive Template Playground (JSON editor + live PDF preview/download) *(Skills: `inertia-frontend`, `frontend-ui-engineering`)*
+- [x] **Task 17**: Batch Job Monitor UI (tabel status `ReportBatch`, progres realtime, download/retry) *(Skills: `inertia-frontend`, `database-and-models`, `testing-laravel-rust-apps`)*

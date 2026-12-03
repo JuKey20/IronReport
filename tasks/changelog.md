@@ -23,6 +23,35 @@ File ini mencatat **setiap perubahan, fitur baru, perbaikan, dan pembaruan** sec
 
 ## Log Perubahan
 
+### [2026-12-03] — Phase 6 (Tasks 15–17): Inertia + React Dashboard, Template Playground & Batch Monitor UI
+- **Status:** Done
+- **Skills Used:** `writing-laravel-rust-apps`, `inertia-frontend`, `frontend-ui-engineering`, `database-and-models`, `testing-laravel-rust-apps`
+- **Ringkasan Perubahan:**
+  - Menambahkan `TemplateStore::list_templates()` di `src/services/engine/template_store.rs` untuk penemuan dinamis template `.typ` dalam sandbox `templates/`.
+  - Membuat 3 Inertia web handlers resource-oriented: `src/http/handlers/dashboard.rs` (`GET /dashboard`), `src/http/handlers/playground.rs` (`GET /playground` & `POST /playground/render` CSRF-protected), dan `src/http/handlers/batch_monitor.rs` (`GET /batches`), serta mendaftarkannya di `src/routes/web.rs`.
+  - Membangun UI React 19 + TypeScript + Tailwind CSS v4: layout bersama `resources/js/layouts/AppLayout.tsx`, tipe `resources/js/types/ironreport.ts`, halaman `Dashboard/Index.tsx` (KPI batch, runtime info, daftar template, recent batches), `Playground/Index.tsx` (JSON editor, preset PRD, pemilihan PDF/A standard, live PDF `<iframe>` preview & tombol download), serta `Batches/Index.tsx` (filter status, progress bar, refresh via `router.reload()`).
+  - Menambahkan 3 Inertia & preview render feature tests di `tests/dashboard_pages.rs`.
+- **Files Touched:**
+  - `src/services/engine/template_store.rs`
+  - `src/http/handlers/dashboard.rs`
+  - `src/http/handlers/playground.rs`
+  - `src/http/handlers/batch_monitor.rs`
+  - `src/http/handlers/mod.rs`
+  - `src/routes/web.rs`
+  - `resources/js/types/ironreport.ts`
+  - `resources/js/layouts/AppLayout.tsx`
+  - `resources/js/pages/Dashboard/Index.tsx`
+  - `resources/js/pages/Playground/Index.tsx`
+  - `resources/js/pages/Batches/Index.tsx`
+  - `tests/dashboard_pages.rs`
+- **Verification:**
+  - `cargo fmt` (PASS)
+  - `cargo test` (PASS — 42/42 tests across 15 test suites)
+  - `cargo clippy --all-targets` (PASS — 0 warnings)
+  - `npm run types:check` (PASS — 0 TypeScript errors)
+  - `npm run check` (PASS — 0 warnings, 0 lint errors)
+  - `npm run build` (PASS — built in 6.08s)
+
 ### [2026-12-03] — Tasks 12–14 & Checkpoint 5: Prometheus Metrics, Concurrency Tests & Production Packaging
 - **Status:** Done
 - **Skills Used:** `writing-laravel-rust-apps`, `observability-and-instrumentation`, `security-and-hardening`, `performance-optimization`, `shipping-and-launch`, `testing-laravel-rust-apps`

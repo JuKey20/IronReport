@@ -45,6 +45,23 @@ impl TemplateStore {
         fs::read_to_string(&resolved).map_err(|source| EngineError::Io { path: resolved, source })
     }
 
+    pub fn list_templates(&self) -> Vec<String> {
+        let Ok(entries) = fs::read_dir(&self.templates_root) else {
+            return Vec::new();
+        };
+
+        let mut names: Vec<String> = entries
+            .filter_map(Result::ok)
+            .map(|entry| entry.path())
+            .filter(|path| path.is_file() && path.extension().is_some_and(|ext| ext == "typ"))
+            .filter_map(|path| path.file_stem().and_then(|stem| stem.to_str()).map(str::to_owned))
+            .filter(|name| Self::validate_template_id(name).is_ok())
+            .collect();
+
+        names.sort();
+        names
+    }
+
     pub fn read_virtual_bytes(&self, virtual_path: &str) -> Result<Vec<u8>, EngineError> {
         let resolved = self.resolve_virtual_path(virtual_path)?;
 
