@@ -6,6 +6,8 @@ pub mod world;
 
 pub use error::EngineError;
 pub use font_cache::FontCache;
-pub use renderer::{PdfRenderer, RenderOutput, RenderRequest, current_typst_date};
+pub use renderer::{
+    PdfCompliance, PdfRenderer, RenderOutput, RenderRequest, current_pdf_timestamp, current_typst_date,
+};
 pub use template_store::TemplateStore;
 pub use world::IronReportWorld;

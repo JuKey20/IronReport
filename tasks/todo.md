@@ -30,12 +30,12 @@
 ---
 
 ## Phase 3: PDF/A Compliance, Metadata & Dynamic Assets
-- [ ] **Task 6**: Implement PDF/A-2b/3b compliance, metadata injection (`laravel::now()`), & UUIDv7/SHA-256 fingerprint *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
-- [ ] **Task 7**: Implement dynamic asset resolver (Base64 & async URL fetch via `laravel::client` with SSRF guard) *(Skills: `writing-laravel-rust-apps`, `security-and-hardening`, `testing-laravel-rust-apps`)*
+- [x] **Task 6**: Implement PDF/A-2b/3b compliance, metadata injection (`laravel::now()`), & UUIDv7/SHA-256 fingerprint *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
+- [x] **Task 7**: Implement dynamic asset resolver (Base64 & async URL fetch via `laravel::client` with SSRF guard) *(Skills: `writing-laravel-rust-apps`, `security-and-hardening`, `testing-laravel-rust-apps`)*
 
 ### Checkpoint 3: Feature-Complete Sync Engine
-- [ ] PDF/A, metadata, fingerprint, dan dynamic assets lulus seluruh test
-- [ ] `tasks/changelog.md` diperbarui
+- [x] PDF/A, metadata, fingerprint, dan dynamic assets lulus seluruh test
+- [x] `tasks/changelog.md` diperbarui
 
 ---
 

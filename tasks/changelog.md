@@ -23,6 +23,47 @@ File ini mencatat **setiap perubahan, fitur baru, perbaikan, dan pembaruan** sec
 
 ## Log Perubahan
 
+### [2026-12-03] — Task 7 & Checkpoint 3: Dynamic Asset Resolver (Base64 & Async URL Fetch + SSRF Guard)
+- **Status:** Done
+- **Skills Used:** `writing-laravel-rust-apps`, `security-and-hardening`, `testing-laravel-rust-apps`
+- **Ringkasan Perubahan:**
+  - Membuat `src/services/assets.rs` untuk memproses aset dinamis (logo, tanda tangan) dari string Base64/data URI maupun URL eksternal via `laravel::http::client` dengan timeout 5 detik, batas ukuran 2 MB per aset, validasi nama file ketat (`^[a-z0-9_-]+\.(png|jpg|jpeg|svg)$`), serta proteksi anti-SSRF (memblokir `localhost`, `*.local`, `*.internal`, loopback/private/link-local/CGNAT IPv4 & IPv6 termasuk metadata cloud `169.254.169.254`).
+  - Mengintegrasikan `assets: Option<HashMap<String, String>>` ke `StorePdfRender`, `RenderPdfParams`, `actions::reports::render_pdf`, dan `RenderReportError`, lalu menyuntikkannya ke virtual path `/dynamic/<name>` pada `IronReportWorld`.
+  - Memperbarui template `audit_lha_summary.typ` dan `invoice_standard.typ` agar mendukung `data.logo_path` dinamis (fallback ke `/branding/logo_placeholder.svg`).
+  - Menambahkan 4 feature tests di `tests/dynamic_assets.rs` (Base64 SVG logo, remote HTTPS URL dengan `client::fake()`, blokir SSRF 6 vektor tanpa request keluar, dan penolakan nama file traversal).
+- **Files Touched:**
+  - `src/services/assets.rs`
+  - `src/services/mod.rs`
+  - `src/actions/reports/render_pdf.rs`
+  - `src/actions/reports/mod.rs`
+  - `src/http/handlers/pdf_renders.rs`
+  - `templates/audit_lha_summary.typ`
+  - `templates/invoice_standard.typ`
+  - `tests/dynamic_assets.rs`
+- **Verification:**
+  - `cargo fmt` (PASS)
+  - `cargo test` (PASS — 26/26 tests)
+  - `cargo clippy --all-targets` (PASS — 0 warnings)
+
+### [2026-12-03] — Task 6: PDF/A-2b/3b Compliance, Metadata & SHA-256/UUIDv7 Fingerprint
+- **Status:** Done
+- **Skills Used:** `writing-laravel-rust-apps`, `testing-laravel-rust-apps`
+- **Ringkasan Perubahan:**
+  - Menambahkan `PdfCompliance` (`standard`, `pdf-a-2b`, `pdf-a-3b`) dan `current_pdf_timestamp()` (berbasis `laravel::now()`) di `src/services/engine/renderer.rs`.
+  - Menyematkan metadata `creator` ("IronReport Engine"), `ident` deterministik, `timestamp`, dan `standards` pada `typst_pdf::PdfOptions`, serta menghasilkan SHA-256 `fingerprint` dan UUIDv7 `document_id` pada `RenderOutput`.
+  - Menambahkan custom validation rule `PdfStandardRule` di `src/rules.rs` dan field opsional `pdf_standard` pada `StorePdfRender`, dengan header respons `X-IronReport-Fingerprint`, `X-IronReport-Document-Id`, dan `X-IronReport-Pdf-Standard`.
+  - Menambahkan 4 feature tests di `tests/pdf_metadata.rs` (PDF/A-2b, PDF/A-3b, determinisme fingerprint dengan `app.freeze_time()`, dan 422 untuk standar tidak valid).
+- **Files Touched:**
+  - `Cargo.toml`
+  - `src/services/engine/renderer.rs`
+  - `src/services/engine/mod.rs`
+  - `src/rules.rs`
+  - `src/actions/reports/render_pdf.rs`
+  - `src/http/handlers/pdf_renders.rs`
+  - `tests/pdf_metadata.rs`
+- **Verification:**
+  - `cargo test --test pdf_metadata` (PASS — 4/4 tests, 0.44s)
+
 ### [2026-12-03] — Task 5 & Checkpoint 2: Synchronous Endpoint `POST /api/v1/render/pdf`, API Auth & Payload Limit
 - **Status:** Done
 - **Skills Used:** `writing-laravel-rust-apps`, `validation-and-input`, `auth-and-authorization`, `security-and-hardening`, `testing-laravel-rust-apps`

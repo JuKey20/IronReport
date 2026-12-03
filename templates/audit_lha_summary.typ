@@ -43,6 +43,7 @@
   header: report_header(
     title: doc_title,
     subtitle: data.at("nomor_lha", default: none),
+    logo_path: data.at("logo_path", default: "/branding/logo_placeholder.svg"),
     badge: if is_confidential { "CONFIDENTIAL" } else { none },
   ),
   footer: report_footer(
