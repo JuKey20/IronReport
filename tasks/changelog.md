@@ -23,6 +23,31 @@ File ini mencatat **setiap perubahan, fitur baru, perbaikan, dan pembaruan** sec
 
 ## Log Perubahan
 
+### [2026-12-03] — Tasks 12–14 & Checkpoint 5: Prometheus Metrics, Concurrency Tests & Production Packaging
+- **Status:** Done
+- **Skills Used:** `writing-laravel-rust-apps`, `observability-and-instrumentation`, `security-and-hardening`, `performance-optimization`, `shipping-and-launch`, `testing-laravel-rust-apps`
+- **Ringkasan Perubahan:**
+  - Membangun `src/services/metrics.rs` dengan `metrics-exporter-prometheus` (`ironreport_render_duration_seconds`, `ironreport_pages_rendered_total`, dan RAII gauge `ironreport_active_compilations`) yang terinstrumentasi otomatis pada `PdfRenderer::render_sync`.
+  - Menambahkan handler `src/http/handlers/metrics.rs` dan mendaftarkan endpoint operasional `GET /metrics` serta `GET /healthz` di `src/routes/web.rs`.
+  - Menambahkan test suite `tests/metrics_and_health.rs` (2 tests) dan `tests/api_concurrency.rs` (2 tests: 12 concurrent renders via `laravel::task::spawn` + stress test dokumen audit PDF/A-2b 120 temuan multi-halaman).
+  - Mengonfigurasi `[profile.release]` (`opt-level = 3`, `lto = true`, `codegen-units = 1`, `panic = "abort"`, `strip = true`) di `Cargo.toml` serta menambahkan `Dockerfile` multi-stage (non-root `ironreport` user) dan `.dockerignore`.
+- **Files Touched:**
+  - `Cargo.toml`
+  - `src/services/metrics.rs`
+  - `src/services/mod.rs`
+  - `src/services/engine/renderer.rs`
+  - `src/http/handlers/metrics.rs`
+  - `src/http/handlers/mod.rs`
+  - `src/routes/web.rs`
+  - `tests/metrics_and_health.rs`
+  - `tests/api_concurrency.rs`
+  - `Dockerfile`
+  - `.dockerignore`
+- **Verification:**
+  - `cargo fmt` (PASS)
+  - `cargo test` (PASS — 39/39 tests across 14 test suites)
+  - `cargo clippy --all-targets` (PASS — 0 warnings)
+
 ### [2026-12-03] — Tasks 10–11 & Checkpoint 4: Parallel Batch Job, Redis Progress, Webhook & Redis Streams Consumer
 - **Status:** Done
 - **Skills Used:** `writing-laravel-rust-apps`, `queues-and-workflows`, `performance-optimization`, `testing-laravel-rust-apps`

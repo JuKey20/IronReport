@@ -52,13 +52,13 @@
 ---
 
 ## Phase 5: Observability, Hardening & Production Packaging
-- [ ] **Task 12**: Add structured JSON tracing logs, Prometheus `/metrics`, & `/healthz` health check *(Skills: `writing-laravel-rust-apps`, `observability-and-instrumentation`, `testing-laravel-rust-apps`)*
-- [ ] **Task 13**: Add concurrency stress tests, determinism tests, & security hardening verification *(Skills: `testing-laravel-rust-apps`, `security-and-hardening`, `performance-optimization`)*
-- [ ] **Task 14**: Configure `[profile.release]` & multi-stage distroless/slim `Dockerfile` *(Skills: `shipping-and-launch`, `ci-cd-and-automation`)*
+- [x] **Task 12**: Add structured JSON tracing logs, Prometheus `/metrics`, & `/healthz` health check *(Skills: `writing-laravel-rust-apps`, `observability-and-instrumentation`, `testing-laravel-rust-apps`)*
+- [x] **Task 13**: Add concurrency stress tests, determinism tests, & security hardening verification *(Skills: `testing-laravel-rust-apps`, `security-and-hardening`, `performance-optimization`)*
+- [x] **Task 14**: Configure `[profile.release]` & multi-stage distroless/slim `Dockerfile` *(Skills: `shipping-and-launch`, `ci-cd-and-automation`)*
 
 ### Checkpoint 5: Production Readiness
-- [ ] Full test suite, clippy, fmt, dan release build lulus
-- [ ] `tasks/changelog.md` lengkap & siap review akhir
+- [x] Full test suite, clippy, fmt, dan release build lulus
+- [x] `tasks/changelog.md` lengkap & siap review akhir
 
 ---
 

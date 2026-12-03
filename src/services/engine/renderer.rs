@@ -11,6 +11,7 @@ use typst_pdf::{PdfOptions, PdfStandard, PdfStandards, Timestamp};
 use uuid::Uuid;
 
 use crate::config::iron_report::IronReport;
+use crate::services::metrics::{ActiveCompilationGuard, record_render};
 
 use super::error::EngineError;
 use super::font_cache::FontCache;
@@ -159,6 +160,7 @@ impl PdfRenderer {
     }
 
     pub fn render_sync(&self, request: RenderRequest) -> Result<RenderOutput, EngineError> {
+        let _active_guard = ActiveCompilationGuard::enter();
         let started = Instant::now();
         let today = request.today.unwrap_or_else(current_typst_date);
         let timestamp = request.creation_timestamp.unwrap_or_else(current_pdf_timestamp);
@@ -209,7 +211,10 @@ impl PdfRenderer {
 
         let fingerprint = sha256_hex(&bytes);
         let document_id = Uuid::now_v7().to_string();
-        let duration_ms = started.elapsed().as_secs_f64() * 1000.0;
+        let elapsed_secs = started.elapsed().as_secs_f64();
+        let duration_ms = elapsed_secs * 1000.0;
+
+        record_render(&request.template_id, page_count, elapsed_secs);
 
         Ok(RenderOutput {
             bytes,
