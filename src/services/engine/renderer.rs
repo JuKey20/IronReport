@@ -135,6 +135,10 @@ impl PdfRenderer {
         }
     }
 
+    pub fn pool(&self) -> &ThreadPool {
+        &self.pool
+    }
+
     pub async fn render(&self, mut request: RenderRequest) -> Result<RenderOutput, EngineError> {
         if request.today.is_none() {
             request.today = Some(current_typst_date());

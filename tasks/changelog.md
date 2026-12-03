@@ -23,6 +23,73 @@ File ini mencatat **setiap perubahan, fitur baru, perbaikan, dan pembaruan** sec
 
 ## Log Perubahan
 
+### [2026-12-03] — Tasks 10–11 & Checkpoint 4: Parallel Batch Job, Redis Progress, Webhook & Redis Streams Consumer
+- **Status:** Done
+- **Skills Used:** `writing-laravel-rust-apps`, `queues-and-workflows`, `performance-optimization`, `testing-laravel-rust-apps`
+- **Ringkasan Perubahan:**
+  - Membangun `actions::reports::process_batch` (`src/actions/reports/process_batch.rs`) yang mengompilasi seluruh item batch secara paralel di `rayon::ThreadPool` (`par_iter`), memperbarui progres realtime ke Redis Hash (`report:progress:{batch_id}`), mengunggah hasil ke S3/MinIO, memperbarui status `ReportBatch` di PostgreSQL (`processing` -> `completed` / `failed`), dan memicu webhook callback.
+  - Menyambungkan queued job `CompileReportBatch` (`src/jobs/compile_report_batch.rs`) ke `process_batch` dan menambahkan accessor `PdfRenderer::pool()`.
+  - Membangun `actions::reports::deliver_webhook` (`src/actions/reports/deliver_webhook.rs`) via `laravel::http::client` dengan Bearer `auth_token` opsional dan timeout 10 detik.
+  - Membangun console command `ironreport:consume-stream` (`src/console/consume_report_stream.rs`) dengan `XGROUP CREATE ... MKSTREAM`, `XREADGROUP`, `enqueue_stream_message`, dan `XACK` pada Redis Stream `report:jobs`.
+  - Menambahkan test suite `tests/compile_report_batch_job.rs` (2 tests: happy path ZIP + S3 + webhook via `storage::fake` & `client::fake`, serta failure path) dan `tests/report_stream.rs` (1 test: parsing PRD §5.2 stream payload + persist DB + `queue::fake()`).
+- **Files Touched:**
+  - `src/services/engine/renderer.rs`
+  - `src/actions/reports/deliver_webhook.rs`
+  - `src/actions/reports/process_batch.rs`
+  - `src/actions/reports/mod.rs`
+  - `src/jobs/compile_report_batch.rs`
+  - `src/console/consume_report_stream.rs`
+  - `src/console/mod.rs`
+  - `src/lib.rs`
+  - `tests/compile_report_batch_job.rs`
+  - `tests/report_stream.rs`
+- **Verification:**
+  - `cargo fmt` (PASS)
+  - `cargo test` (PASS — 35/35 tests)
+  - `cargo clippy --all-targets` (PASS — 0 warnings)
+
+### [2026-12-03] — Task 9: In-Memory ZIP Archiver & S3/MinIO Storage Uplink
+- **Status:** Done
+- **Skills Used:** `writing-laravel-rust-apps`, `testing-laravel-rust-apps`
+- **Ringkasan Perubahan:**
+  - Membuat `src/services/archive.rs` dengan `bundle_zip` berbasis `async_zip` (Deflate, in-memory) dan `sanitize_entry_name` untuk mencegah zip-slip.
+  - Membuat `src/actions/reports/upload_artifacts.rs` yang mendukung mode `bundle_as_zip: true` maupun upload per file ke disk storage (`laravel::storage::disk`).
+  - Menambahkan test suite `tests/report_archive.rs` menggunakan `storage::fake("s3")` untuk memverifikasi validitas ZIP, blokir zip-slip, dan kedua mode upload.
+- **Files Touched:**
+  - `src/services/archive.rs`
+  - `src/services/mod.rs`
+  - `src/actions/reports/upload_artifacts.rs`
+  - `src/actions/reports/mod.rs`
+  - `tests/report_archive.rs`
+- **Verification:**
+  - `cargo test --test report_archive` (PASS — 2/2 tests, 0.26s)
+
+### [2026-12-03] — Task 8: `ReportBatch` Model, Migration & Batch Submission/Status API
+- **Status:** Done
+- **Skills Used:** `writing-laravel-rust-apps`, `database-and-models`, `validation-and-input`, `auth-and-authorization`, `testing-laravel-rust-apps`
+- **Ringkasan Perubahan:**
+  - Membuat migration forward-only `database/migrations/2026_12_03_000001_create_report_batches_table.rs` untuk melacak batch report (`batch_id`, `organization_id`, `template_id`, `status`, `total_items`, `completed_items`, `bundle_as_zip`, `storage_prefix`, `output_path`, `error_message`).
+  - Membuat model `ReportBatch` + `ReportBatchFactory` (states `completed`, `failed`) dalam satu file `src/models/report_batch.rs`.
+  - Mendefinisikan nested validated DTO batch PRD §5.2 (`BatchStorageDestination`, `BatchItem`, `BatchNotification`, `BatchPayload`) di `src/actions/reports/batch_types.rs` dan job `CompileReportBatch` di `src/jobs/compile_report_batch.rs`.
+  - Membangun handler `src/http/handlers/report_batches.rs` (`POST /api/v1/render/batches` -> `202 Accepted` + dispatch job, `GET /api/v1/render/batches/{batch_id}` -> status & persentase progres).
+  - Menambahkan 4 feature tests di `tests/report_batches.rs` (401 unauthenticated, 422 empty items, 202 persist DB + `queue::fake()` assertion, 200/404 status lookup).
+- **Files Touched:**
+  - `Cargo.toml`
+  - `database/migrations/2026_12_03_000001_create_report_batches_table.rs`
+  - `src/models/report_batch.rs`
+  - `src/models/mod.rs`
+  - `src/actions/reports/batch_types.rs`
+  - `src/actions/reports/mod.rs`
+  - `src/jobs/compile_report_batch.rs`
+  - `src/jobs/mod.rs`
+  - `src/http/handlers/report_batches.rs`
+  - `src/http/handlers/mod.rs`
+  - `src/routes/api.rs`
+  - `src/lib.rs`
+  - `tests/report_batches.rs`
+- **Verification:**
+  - `cargo test --test report_batches` (PASS — 4/4 tests, 0.29s)
+
 ### [2026-12-03] — Task 7 & Checkpoint 3: Dynamic Asset Resolver (Base64 & Async URL Fetch + SSRF Guard)
 - **Status:** Done
 - **Skills Used:** `writing-laravel-rust-apps`, `security-and-hardening`, `testing-laravel-rust-apps`

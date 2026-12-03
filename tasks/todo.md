@@ -40,14 +40,14 @@
 ---
 
 ## Phase 4: Asynchronous Bulk Generator, Storage & Redis Streams
-- [ ] **Task 8**: Create `ReportBatch` model (+ policy + factory), forward-only migration, & batch submission/status API *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `validation-and-input`, `auth-and-authorization`, `testing-laravel-rust-apps`)*
-- [ ] **Task 9**: Implement in-memory ZIP archiver (`async-zip`) & S3/MinIO uploader via `laravel::storage` *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
-- [ ] **Task 10**: Build parallel batch job `CompileReportBatch` (`#[job]`, Rayon) & realtime Redis progress hash reporter *(Skills: `writing-laravel-rust-apps`, `queues-and-workflows`, `performance-optimization`, `testing-laravel-rust-apps`)*
-- [ ] **Task 11**: Implement callback webhook delivery (`laravel::client`) & Redis Streams consumer command (`report:jobs`) *(Skills: `writing-laravel-rust-apps`, `queues-and-workflows`, `testing-laravel-rust-apps`)*
+- [x] **Task 8**: Create `ReportBatch` model (+ policy + factory), forward-only migration, & batch submission/status API *(Skills: `writing-laravel-rust-apps`, `database-and-models`, `validation-and-input`, `auth-and-authorization`, `testing-laravel-rust-apps`)*
+- [x] **Task 9**: Implement in-memory ZIP archiver (`async-zip`) & S3/MinIO uploader via `laravel::storage` *(Skills: `writing-laravel-rust-apps`, `testing-laravel-rust-apps`)*
+- [x] **Task 10**: Build parallel batch job `CompileReportBatch` (`#[job]`, Rayon) & realtime Redis progress hash reporter *(Skills: `writing-laravel-rust-apps`, `queues-and-workflows`, `performance-optimization`, `testing-laravel-rust-apps`)*
+- [x] **Task 11**: Implement callback webhook delivery (`laravel::client`) & Redis Streams consumer command (`report:jobs`) *(Skills: `writing-laravel-rust-apps`, `queues-and-workflows`, `testing-laravel-rust-apps`)*
 
 ### Checkpoint 4: Asynchronous Bulk Pipeline
-- [ ] Bulk batch (ZIP & per-file S3), Redis progress, webhook, dan stream consumer lulus seluruh test
-- [ ] `tasks/changelog.md` diperbarui
+- [x] Bulk batch (ZIP & per-file S3), Redis progress, webhook, dan stream consumer lulus seluruh test
+- [x] `tasks/changelog.md` diperbarui
 
 ---
 

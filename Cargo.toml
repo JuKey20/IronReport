@@ -10,6 +10,7 @@ publish = false
 name = "app"
 
 [dependencies]
+async_zip = { version = "0.0.17", features = ["deflate", "tokio"] }
 base64 = "0.22"
 laravel-rust = { version = "0.1", features = ["database-postgres", "redis", "sqs", "s3"] }
 mimalloc = "0.1"

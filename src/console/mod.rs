@@ -1,3 +1,4 @@
+pub mod consume_report_stream;
 mod inspire;
 
 use laravel::schedule::{self, Schedule};
